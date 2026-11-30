@@ -1,0 +1,70 @@
+.al { display: grid; grid-template-columns: 252px 1fr; min-height: 100vh; background: var(--bg); font-family: var(--font-ui); color: var(--text); }
+
+/* ---------- Sidebar ---------- */
+.al-side {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 24px;
+  padding: 22px 14px; background: var(--ink); color: #cbd5e1;
+}
+.al-brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; color: #fff; }
+.al-logo {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px;
+  background: linear-gradient(135deg, var(--primary), #7c3aed); box-shadow: 0 8px 18px rgba(79, 70, 229, 0.5);
+}
+.al-brand strong { display: block; font-size: 1rem; line-height: 1.2; }
+.al-brand small { color: #94a3b8; font-size: 0.74rem; }
+
+.al-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.al-link {
+  display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px;
+  color: #cbd5e1; text-decoration: none; font-weight: 600; font-size: 0.92rem;
+  transition: transform 0.15s ease-out;
+}
+.al-link:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.al-link:active { transform: scale(0.97); }
+.al-link.active { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(79, 70, 229, 0.4); }
+.al-count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--warning); color: #3b2300; font: 700 0.72rem var(--font-num); text-align: center; }
+.al-link.active .al-count { background: #fff; color: var(--primary); }
+
+.al-user { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); }
+.al-avatar { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #818cf8, #4f46e5); color: #fff; font-weight: 800; }
+.al-user-text { min-width: 0; flex: 1; }
+.al-user-text strong { display: block; color: #fff; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-user-text small { color: #94a3b8; font-size: 0.72rem; text-transform: capitalize; }
+.al-out { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 10px; background: transparent; color: #94a3b8; cursor: pointer; transition: transform 0.15s ease-out; }
+.al-out:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.al-out:active { transform: scale(0.97); }
+
+/* ---------- Main ---------- */
+.al-main { min-width: 0; display: flex; flex-direction: column; }
+.al-top {
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 14px;
+  height: 68px; padding: 0 clamp(16px, 3vw, 32px);
+  background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+}
+.al-menu-btn { display: none; place-items: center; width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.al-title { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.al-top-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+
+.al-open { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 0.82rem; font-weight: 700; }
+.al-open .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+.al-open.is-open .dot { background: var(--success); }
+
+.al-content { padding: clamp(16px, 3vw, 32px); }
+.al-scrim { display: none; }
+
+/* ---------- Mobile off-canvas sidebar ---------- */
+@media (max-width: 900px) {
+  .al { grid-template-columns: 1fr; }
+  .al-side {
+    position: fixed; z-index: 120; left: 0; top: 0; width: 268px;
+    transform: translateX(-100%); transition: transform 0.25s ease-out;
+  }
+  .al-side.is-open { transform: translateX(0); }
+  .al-menu-btn { display: grid; }
+  .al-scrim { display: block; position: fixed; inset: 0; z-index: 110; background: rgba(15, 23, 42, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .al-scrim.is-open { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 560px) { .al-open span { display: none; } }
+
+.al a:focus-visible, .al button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .al-side, .al-scrim, .al-link, .al-out { transition: none; } }

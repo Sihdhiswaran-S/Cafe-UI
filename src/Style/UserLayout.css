@@ -1,0 +1,158 @@
+.ul {
+  --bar-h: 68px;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(79, 70, 229, 0.09), transparent 60%),
+    radial-gradient(700px 360px at -5% 20%, rgba(16, 185, 129, 0.07), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+/* ---------- Top bar ---------- */
+.ul-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 clamp(16px, 4vw, 48px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.ul-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.ul-logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+}
+
+.ul-nav { display: flex; gap: 4px; margin-left: 12px; flex: 1; }
+
+.ul-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease-out;
+}
+.ul-link:active { transform: scale(0.97); }
+.ul-link.active { color: var(--primary); background: var(--primary-soft); }
+
+.ul-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font: 700 0.7rem var(--font-num);
+}
+.ul-badge--float { position: absolute; top: -6px; right: -6px; border: 2px solid #fff; }
+
+.ul-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+
+.ul-cart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: transform 0.15s ease-out;
+}
+.ul-cart:active { transform: scale(0.97); }
+.ul-cart.active { color: var(--primary); border-color: var(--primary); }
+
+.ul-staffpill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
+  background: var(--ink); color: #fff; text-decoration: none; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+}
+.ul-staffpill:hover { background: var(--primary-600); }
+
+/* ---------- Footer (staff entry) ---------- */
+.ul-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px clamp(16px, 4vw, 48px); border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 0.8rem;
+}
+.ul-foot a { color: var(--muted); text-decoration: none; font-weight: 600; opacity: 0.75; }
+.ul-foot a:hover { color: var(--primary); opacity: 1; }
+
+/* ---------- Status strips ---------- */
+.ul-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.ul-strip--closed { background: var(--warning-soft); color: #92400e; font-weight: 600; }
+.ul-strip--ready { background: var(--success); color: #fff; }
+.ul-strip--ready button {
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 14px;
+  background: #fff;
+  color: #047857;
+  font: 700 0.8rem var(--font-ui);
+  cursor: pointer;
+  transition: transform 0.15s ease-out;
+}
+.ul-strip--ready button:active { transform: scale(0.97); }
+
+/* pages keep their own min-height; subtract the bar so nothing double-scrolls */
+.ul-content > main { min-height: calc(100vh - var(--bar-h)); background: transparent; }
+
+.ul a:focus-visible,
+.ul button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .ul-link span { display: none; }
+  .ul-link { padding: 9px 11px; }
+  .ul-nav { margin-left: 0; }
+  .ul-brand-name { display: none; }
+  .ul-staffpill span { display: none; }
+}
+
+@media print {
+  .ul-bar, .ul-strip, .ul-foot { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ul-link, .ul-cart, .ul-strip--ready button { transition: none; }
+}

@@ -1,0 +1,47 @@
+/* ---------- Token ---------- */
+.ob-token {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 8px 16px; border-radius: 14px; color: #fff;
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+}
+.ob-token small { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+.ob-token strong { font-size: 1.5rem; line-height: 1.1; font-weight: 700; }
+.ob-token--lg { padding: 16px 40px; border-radius: 22px; }
+.ob-token--lg small { font-size: 0.78rem; }
+.ob-token--lg strong { font-size: 3.4rem; }
+
+/* ---------- Status chip ---------- */
+.ob-chip { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+.ob-chip--new { background: var(--primary-soft); color: var(--primary); }
+.ob-chip--preparing { background: var(--warning-soft); color: #b45309; }
+.ob-chip--ready { background: var(--success); color: #fff; }
+.ob-chip--completed { background: #e2e8f0; color: #475569; }
+.ob-chip--cancelled { background: var(--danger-soft); color: var(--danger); }
+
+/* ---------- Facts ---------- */
+.ob-facts { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
+.ob-facts > div { min-width: 0; }
+.ob-facts dt { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.ob-facts dd { margin: 2px 0 0; font-weight: 600; font-size: 0.94rem; overflow-wrap: anywhere; }
+.ob-pay { margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+.ob-pay--paid { background: var(--success-soft); color: #047857; }
+.ob-pay--pending { background: var(--warning-soft); color: #b45309; }
+.ob-code { letter-spacing: 0.2em; font-size: 1.05rem !important; }
+
+/* ---------- Checkout steps ---------- */
+.cs { list-style: none; margin: 0 0 24px; padding: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cs-step { display: flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 700; font-size: 0.85rem; }
+.cs-step + .cs-step::before { content: ""; width: 28px; height: 2px; margin-right: 8px; background: var(--border); }
+.cs-dot { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); font: 700 0.75rem var(--font-num); }
+.cs-step.is-current { color: var(--text); }
+.cs-step.is-current .cs-dot { border-color: var(--primary); background: var(--primary); color: #fff; }
+.cs-step.is-done { color: var(--text); }
+.cs-step.is-done .cs-dot { border-color: var(--success); background: var(--success); color: #fff; }
+.cs-step.is-done + .cs-step::before, .cs-step.is-current::before { background: var(--primary); }
+
+@media (max-width: 480px) {
+  .cs-label { font-size: 0.78rem; }
+  .cs-step + .cs-step::before { width: 14px; }
+  .ob-facts { grid-template-columns: 1fr; }
+}

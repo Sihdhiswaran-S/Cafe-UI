@@ -1,0 +1,35 @@
+.oc { max-width: 640px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 32px) 80px; font-family: var(--font-ui); color: var(--text); }
+
+@keyframes oc-pop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.oc-hero {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+  padding: 28px 20px; margin-bottom: 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow-md);
+}
+.oc-check { color: var(--success); }
+.oc-hero h1 { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+.oc-hero p { margin: 0 0 8px; color: var(--muted); max-width: 380px; }
+.oc-hero .ob-token { animation: oc-pop 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+.oc-status { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+.oc-status b { color: var(--text); }
+
+.oc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.oc-card h2 { margin: 0 0 14px; font-size: 1.02rem; font-weight: 800; }
+
+.oc-items { list-style: none; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+.oc-items li { display: flex; justify-content: space-between; gap: 12px; }
+.oc-items em { font-style: normal; color: var(--muted); margin-left: 4px; }
+.oc-total { margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--border); font-weight: 800; font-size: 1.05rem; }
+
+.oc-actions { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-top: 16px; }
+.oc-btn {
+  display: grid; place-items: center; padding: 14px 12px; border-radius: 12px; text-align: center;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: 700 0.92rem var(--font-ui); text-decoration: none; transition: transform 0.15s ease-out;
+}
+.oc-btn:active { transform: scale(0.97); }
+.oc-btn--primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+@media (max-width: 520px) { .oc-actions { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .oc-hero .ob-token { animation: none; } .oc-btn { transition: none; } }

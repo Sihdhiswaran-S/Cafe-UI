@@ -1,0 +1,41 @@
+.ord-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+
+.ord {
+  --tone: var(--border);
+  display: flex; flex-direction: column; gap: 14px; padding: 18px;
+  background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--tone);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform 0.2s ease-out;
+}
+.ord:hover { transform: translateY(-2px); }
+.ord--new { --tone: var(--primary); }
+.ord--preparing { --tone: var(--warning); }
+.ord--ready { --tone: var(--success); }
+.ord--completed { --tone: #94a3b8; }
+.ord--cancelled { --tone: var(--danger); }
+.ord--completed, .ord--cancelled { opacity: 0.8; }
+
+.ord-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ord-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.ord-head span { color: var(--muted); font-size: 0.8rem; }
+
+.ord-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+.ord-meta span { display: inline-flex; align-items: center; gap: 6px; }
+
+.ord-items { list-style: none; margin: 0; padding: 12px 0; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+.ord-qty { display: inline-block; min-width: 26px; color: var(--primary); font-weight: 700; }
+
+.ord-total { display: flex; align-items: center; justify-content: space-between; }
+.ord-total strong { font-size: 1.2rem; }
+
+.ord-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ord-actions .ad-btn--primary, .ord-actions .ad-btn--success { flex: 1; min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) { .ord { transition: none; } }
+
+/* ---------- Token-first card header ---------- */
+.ord-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ord-head .ord-token { font-size: 2rem; line-height: 1; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); }
+.ord-id small { color: var(--muted); font-size: 0.72rem; overflow-wrap: anywhere; }
+.ord-meta a { color: var(--primary); text-decoration: none; font-weight: 700; }
+.ord-meta b { color: var(--ink); letter-spacing: 0.12em; }
+.ord-cid { padding: 1px 8px; border-radius: 999px; background: var(--bg); font-size: 0.72rem; }
